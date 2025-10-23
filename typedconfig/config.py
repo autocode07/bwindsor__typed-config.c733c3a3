@@ -123,15 +123,11 @@ def group_key(cls: Callable[[], U]) -> U:
 
 
 def section(section_name: str) -> Callable[[T], T]:
-    def _section(cls: T) -> T:
-        class SectionConfig(cls):
-            def __init__(self, *args, **kwargs):
-                super().__init__(*args, section_name=section_name, **kwargs)
-        SectionConfig.__name__ = cls.__name__
-        SectionConfig.__qualname__ = cls.__qualname__
-
-        return SectionConfig
-    return _section
+    """TODO: Implement this function"""
+    def decorator(cls: T) -> T:
+        cls._section_name = section_name
+        return cls
+    return decorator
 
 
 class Config:
