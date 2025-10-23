@@ -67,14 +67,6 @@ class DictConfigSource(ConfigSource):
             for v_k, v_v in v.items():
                 assert type(v_k) is str
                 assert type(v_v) is str
-        # Convert all keys to lowercase
-        self._config = {
-            k.lower(): {
-                v_k.lower(): v_v
-                for v_k, v_v in v.items()
-            }
-            for k, v in config.items()
-        }
 
     def get_config_value(self, section_name: str, key_name: str) -> Optional[str]:
         section = self._config.get(section_name.lower(), None)
