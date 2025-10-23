@@ -53,11 +53,6 @@ class ConfigProvider:
         logger.debug(f'Adding config source of type {source.__class__.__name__} to {self.__class__.__name__}')
         self._config_sources.append(source)
 
-    def set_sources(self, sources: List[ConfigSource]):
-        self._config_sources.clear()
-        for source in sources:
-            self.add_source(source)
-
     def replace_source(self, old_source: ConfigSource, new_source: ConfigSource):
         if not isinstance(new_source, ConfigSource):
             raise TypeError("Sources must be subclasses of ConfigSource")
