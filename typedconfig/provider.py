@@ -14,8 +14,7 @@ class ConfigProvider:
         self._cache: Dict[str, Dict[str, str]] = {}
         self._config_sources: List[ConfigSource] = []
         if sources is not None:
-            for source in sources:
-                self.add_source(source)
+            pass
 
     def add_to_cache(self, section_name: str, key_name: str, value) -> None:
         if section_name not in self._cache:
