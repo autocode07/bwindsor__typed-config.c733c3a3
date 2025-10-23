@@ -326,7 +326,7 @@ class Config:
         -------
         None
         """
-        self._provider.set_sources(sources)
+        self._sources = sources
 
     def get_key(self, section_name: str, key_name: str) -> Optional[str]:
         """
