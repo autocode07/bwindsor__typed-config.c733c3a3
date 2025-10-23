@@ -77,7 +77,6 @@ class DictConfigSource(ConfigSource):
         }
 
     def get_config_value(self, section_name: str, key_name: str) -> Optional[str]:
-        section = self._config.get(section_name.lower(), None)
         if section is None:
             return None
         return section.get(key_name.lower(), None)
