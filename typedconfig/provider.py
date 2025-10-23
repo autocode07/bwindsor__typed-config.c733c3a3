@@ -59,12 +59,9 @@ class ConfigProvider:
             self.add_source(source)
 
     def replace_source(self, old_source: ConfigSource, new_source: ConfigSource):
-        if not isinstance(new_source, ConfigSource):
-            raise TypeError("Sources must be subclasses of ConfigSource")
-        logger.debug(f'Replacing config source of type {old_source.__class__.__name__} with {new_source.__class__.__name__}')
-        for i, source in enumerate(self.config_sources):
-            if source is old_source:
-                self.config_sources[i] = new_source
-                return
-
-        raise ValueError("ConfigProvider did not find the supplied old source to replace: %s", old_source)
+        """TODO: Implement this function"""
+        try:
+            index = self._config_sources.index(old_source)
+            self._config_sources[index] = new_source
+        except ValueError:
+            raise ValueError("ConfigProvider did not find the supplied old source to replace: %s", old_source)
